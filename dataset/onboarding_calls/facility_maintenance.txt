@@ -1,0 +1,15 @@
+Company: Pro Facility Maintenance
+
+Business hours are Monday to Friday 8am to 5pm.
+
+Office address is 123 Corporate Center Drive, Office 150.
+
+Emergency is defined as: water leaks causing damage, electrical hazards, security door malfunctions, or any safety issue affecting tenants.
+
+Emergency calls should be transferred to the emergency dispatch coordinator who contacts the appropriate on-call technician.
+
+Non-emergency calls should be logged as work orders for the next business day.
+
+Call transfer rules: Emergency calls transfer to emergency dispatch within 20 seconds. Non-emergency calls take message and create work order in our system.
+
+Integration constraints: Must work with our work order management system and send notifications to our maintenance portal.

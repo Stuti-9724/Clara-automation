@@ -1,0 +1,28 @@
+{
+  "account_id": "fire_protection",
+  "company_name": null,
+  "business_hours": "monday to friday 8am to 6pm",
+  "office_address": null,
+  "services_supported": [
+    "Emergency Services"
+  ],
+  "emergency_definition": null,
+  "emergency_routing_rules": "be transferred to the on-call technician",
+  "non_emergency_routing_rules": null,
+  "call_transfer_rules": null,
+  "integration_constraints": null,
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "What is the company/practice name?",
+    "What is the office address?",
+    "How should emergencies be defined?"
+  ],
+  "notes": [
+    "Extracted from demo call transcript",
+    "Extraction date: 2026-03-06T09:28:58.277940",
+    "6 items require clarification",
+    "Updated from onboarding call on 2026-03-06T09:28:58.354845",
+    "5 field(s) changed"
+  ]
+}

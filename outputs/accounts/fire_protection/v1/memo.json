@@ -1,0 +1,29 @@
+{
+  "account_id": "fire_protection",
+  "company_name": null,
+  "business_hours": null,
+  "office_address": null,
+  "services_supported": [
+    "Emergency Services"
+  ],
+  "emergency_definition": null,
+  "emergency_routing_rules": null,
+  "non_emergency_routing_rules": null,
+  "call_transfer_rules": null,
+  "integration_constraints": null,
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "What is the company/practice name?",
+    "What are the business hours?",
+    "What is the office address?",
+    "How should emergencies be defined?",
+    "How should emergency calls be routed?",
+    "How should non-emergency calls be routed?"
+  ],
+  "notes": [
+    "Extracted from demo call transcript",
+    "Extraction date: 2026-03-06T09:28:58.277940",
+    "6 items require clarification"
+  ]
+}

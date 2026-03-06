@@ -1,0 +1,27 @@
+{
+  "account_id": "alarm_security",
+  "company_name": null,
+  "business_hours": "monday to friday 9am to 5pm",
+  "office_address": "789 security plaza, building c, floor 3",
+  "services_supported": [
+    "Emergency Services"
+  ],
+  "emergency_definition": "defined as: verified alarm trigger, panic button press, fire alarm, or customer reporting active intrusion",
+  "emergency_routing_rules": "be transferred to our 24/7 monitoring dispatcher immediately",
+  "non_emergency_routing_rules": "be routed to customer service during business hours or taken as message for next day",
+  "call_transfer_rules": null,
+  "integration_constraints": "our central monitoring software and send signals to our alarm receivers",
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "What is the company/practice name?",
+    "What services does the practice offer?"
+  ],
+  "notes": [
+    "Extracted from demo call transcript",
+    "Extraction date: 2026-03-06T09:28:57.760873",
+    "7 items require clarification",
+    "Updated from onboarding call on 2026-03-06T09:28:57.930290",
+    "12 field(s) changed"
+  ]
+}

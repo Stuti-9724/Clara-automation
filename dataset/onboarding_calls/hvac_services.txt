@@ -1,0 +1,15 @@
+Company: Rapid HVAC Solutions
+
+Business hours are Monday to Friday 7am to 6pm and Saturday 8am to 2pm.
+
+Office address is 456 Industrial Blvd, Suite 200.
+
+Emergency is defined as: complete system failure, no heat in winter, or no AC when temperature exceeds 90 degrees.
+
+Emergency calls should be transferred to the on-call technician immediately.
+
+Non-emergency calls should be scheduled for the next available appointment slot.
+
+Call transfer rules: Emergency calls transfer to on-call tech within 30 seconds. If transfer fails, send SMS alert to dispatch manager.
+
+Integration constraints: Must work with our existing ServiceTitan scheduling system.

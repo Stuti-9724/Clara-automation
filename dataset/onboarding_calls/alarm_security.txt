@@ -1,0 +1,15 @@
+Company: SecureGuard Alarm Systems
+
+Business hours are Monday to Friday 9am to 5pm. Monitoring is 24/7 but office staff is only during business hours.
+
+Office address is 789 Security Plaza, Building C, Floor 3.
+
+Emergency is defined as: verified alarm trigger, panic button press, fire alarm, or customer reporting active intrusion.
+
+Emergency calls should be transferred to our 24/7 monitoring dispatcher immediately.
+
+Non-emergency calls should be routed to customer service during business hours or taken as message for next day.
+
+Call transfer rules: Verified alarms transfer to monitoring center within 15 seconds. False alarm questions go to customer support.
+
+Integration constraints: Must integrate with our central monitoring software and send signals to our alarm receivers.

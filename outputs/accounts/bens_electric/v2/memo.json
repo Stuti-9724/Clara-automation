@@ -1,0 +1,27 @@
+{
+  "account_id": "bens_electric",
+  "company_name": null,
+  "business_hours": "and occasional emergency calls after hours",
+  "office_address": null,
+  "services_supported": [
+    "Emergency Services"
+  ],
+  "emergency_definition": null,
+  "emergency_routing_rules": null,
+  "non_emergency_routing_rules": null,
+  "call_transfer_rules": null,
+  "integration_constraints": null,
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "What is the company/practice name?",
+    "How should emergencies be defined?"
+  ],
+  "notes": [
+    "Extracted from demo call transcript",
+    "Extraction date: 2026-03-06T09:28:58.012265",
+    "5 items require clarification",
+    "Updated from onboarding call on 2026-03-06T09:28:58.097281",
+    "3 field(s) changed"
+  ]
+}

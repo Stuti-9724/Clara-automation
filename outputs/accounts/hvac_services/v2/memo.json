@@ -1,0 +1,27 @@
+{
+  "account_id": "hvac_services",
+  "company_name": null,
+  "business_hours": "monday to friday 7am to 6pm and saturday 8am to 2pm",
+  "office_address": "456 industrial blvd, suite 200",
+  "services_supported": [
+    "Routine Cleaning",
+    "Emergency Services"
+  ],
+  "emergency_definition": "defined as: complete system failure, no heat in winter, or no ac when temperature exceeds 90 degrees",
+  "emergency_routing_rules": "be transferred to the on-call technician immediately",
+  "non_emergency_routing_rules": "be scheduled for the next available appointment slot",
+  "call_transfer_rules": null,
+  "integration_constraints": null,
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "What is the company/practice name?"
+  ],
+  "notes": [
+    "Extracted from demo call transcript",
+    "Extraction date: 2026-03-06T09:28:58.387924",
+    "6 items require clarification",
+    "Updated from onboarding call on 2026-03-06T09:28:58.494599",
+    "10 field(s) changed"
+  ]
+}

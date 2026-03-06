@@ -1,0 +1,367 @@
+{
+  "name": "Clara Automation Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-node",
+      "name": "When clicking 'Test Workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $json.demo_transcript_path }}",
+        "options": {}
+      },
+      "id": "read-demo-node",
+      "name": "Read Demo Transcript",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize transcript - clean up timestamps, speaker labels, etc.\nconst transcript = $input.first().binary.data.toString();\n\n// Remove timestamps like [00:01:23]\nlet cleaned = transcript.replace(/\\[?\\d{1,2}:\\d{2}:\\d{2}\\]?/g, '');\n\n// Remove speaker labels\ncleaned = cleaned.replace(/^\\s*(?:Speaker\\s+\\d+|Agent|Customer)\\s*:\\s*/gm, '');\n\n// Clean up extra whitespace\ncleaned = cleaned.replace(/\\s+/g, ' ').trim();\n\nreturn { cleaned_transcript: cleaned };"
+      },
+      "id": "normalize-node",
+      "name": "Normalize Transcript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract account data from normalized transcript\nconst text = $input.first().json.cleaned_transcript.toLowerCase();\n\n// Extract company name\nconst companyMatch = text.match(/(?:company|practice)\\s*(?:is|name\\s*is)?\\s*:?\\s*([^.]{3,50})/i);\nconst company_name = companyMatch ? companyMatch[1].trim() : null;\n\n// Extract business hours\nconst hoursMatch = text.match(/(?:hours|open)\\s*(?:are)?\\s*:?\\s*([^.]{5,60})/i);\nconst business_hours = hoursMatch ? hoursMatch[1].trim() : null;\n\n// Extract address\nconst addressMatch = text.match(/(?:address|located)\\s*(?:is|at)?\\s*:?\\s*([^.]{10,100})/i);\nconst office_address = addressMatch ? addressMatch[1].trim() : null;\n\n// Generate account ID from company name\nconst account_id = company_name ? company_name.toLowerCase().replace(/\\s+/g, '_') : 'unknown';\n\nreturn {\n  account_id,\n  company_name,\n  business_hours,\n  office_address,\n  services_supported: [],\n  questions_or_unknowns: [],\n  source: 'demo_call'\n};"
+      },
+      "id": "extract-memo-node",
+      "name": "Extract Account Memo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate Retell Agent Spec v1\nconst memo = $input.first().json;\n\nconst agentSpec = {\n  agent_name: `Clara - ${memo.company_name || 'Unknown'} Assistant`,\n  voice_style: {\n    tone: 'Professional, warm, welcoming',\n    pace: 'Moderate, clear',\n    personality: 'Helpful, patient, empathetic'\n  },\n  system_prompt: `You are Clara, an AI voice assistant for ${memo.company_name || '[COMPANY]'}.\\n\\nPractice Info:\\n- Hours: ${memo.business_hours || '[HOURS]'}\\n- Address: ${memo.office_address || '[ADDRESS]'}\\n\\nHandle calls professionally and route appropriately.`,\n  key_variables: {\n    practice_name: memo.company_name,\n    business_hours: memo.business_hours,\n    office_address: memo.office_address\n  },\n  call_transfer_protocol: {\n    emergency_transfer: {\n      target: 'On-call provider (TBD)',\n      timeout: 30\n    },\n    routine_transfer: {\n      target: 'Front desk (TBD)',\n      timeout: 20\n    }\n  },\n  version: 'v1'\n};\n\nreturn { agent_spec: agentSpec, memo: memo };"
+      },
+      "id": "generate-v1-node",
+      "name": "Generate Agent Spec v1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1050,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=outputs/accounts/{{ $json.memo.account_id }}/v1/memo.json",
+        "data": "={{ JSON.stringify($json.memo, null, 2) }}",
+        "options": {}
+      },
+      "id": "save-v1-memo-node",
+      "name": "Save v1 Memo",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=outputs/accounts/{{ $json.memo.account_id }}/v1/agent_spec.json",
+        "data": "={{ JSON.stringify($json.agent_spec, null, 2) }}",
+        "options": {}
+      },
+      "id": "save-v1-spec-node",
+      "name": "Save v1 Agent Spec",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $json.onboarding_transcript_path }}",
+        "options": {}
+      },
+      "id": "read-onboarding-node",
+      "name": "Read Onboarding Transcript",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        450,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize onboarding transcript\nconst transcript = $input.first().binary.data.toString();\n\n// Same normalization as demo\nlet cleaned = transcript.replace(/\\[?\\d{1,2}:\\d{2}:\\d{2}\\]?/g, '');\ncleaned = cleaned.replace(/^\\s*(?:Speaker\\s+\\d+|Agent|Customer)\\s*:\\s*/gm, '');\ncleaned = cleaned.replace(/\\s+/g, ' ').trim();\n\nreturn { cleaned_onboarding: cleaned };"
+      },
+      "id": "normalize-onboarding-node",
+      "name": "Normalize Onboarding",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Update memo with onboarding info\nconst v1Memo = $input.first().json.v1_memo;\nconst onboardingText = $input.first().json.cleaned_onboarding.toLowerCase();\n\nconst v2Memo = JSON.parse(JSON.stringify(v1Memo));\nconst changelog = [];\n\n// Check for business hours update\nconst hoursMatch = onboardingText.match(/(?:hours|open)\\s*(?:are|should be)\\s*:?\\s*([^.]{5,60})/i);\nif (hoursMatch && hoursMatch[1] !== v1Memo.business_hours) {\n  const oldValue = v2Memo.business_hours;\n  v2Memo.business_hours = hoursMatch[1].trim();\n  changelog.push({\n    field: 'business_hours',\n    old_value: oldValue,\n    new_value: v2Memo.business_hours,\n    reason: 'Updated during onboarding'\n  });\n}\n\n// Check for address update\nconst addressMatch = onboardingText.match(/(?:address|located)\\s*(?:is|should be)\\s*:?\\s*([^.]{10,100})/i);\nif (addressMatch && addressMatch[1] !== v1Memo.office_address) {\n  const oldValue = v2Memo.office_address;\n  v2Memo.office_address = addressMatch[1].trim();\n  changelog.push({\n    field: 'office_address',\n    old_value: oldValue,\n    new_value: v2Memo.office_address,\n    reason: 'Updated during onboarding'\n  });\n}\n\nv2Memo.updated_from_onboarding = true;\n\nreturn { v2_memo: v2Memo, changelog: changelog, v1_memo: v1Memo };"
+      },
+      "id": "update-memo-node",
+      "name": "Update Memo v2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate Retell Agent Spec v2\nconst v2Memo = $input.first().json.v2_memo;\n\nconst agentSpec = {\n  agent_name: `Clara - ${v2Memo.company_name || 'Unknown'} Assistant`,\n  voice_style: {\n    tone: 'Professional, warm, welcoming',\n    pace: 'Moderate, clear',\n    personality: 'Helpful, patient, empathetic'\n  },\n  system_prompt: `You are Clara, an AI voice assistant for ${v2Memo.company_name || '[COMPANY]'}.\\n\\nPractice Info:\\n- Hours: ${v2Memo.business_hours || '[HOURS]'}\\n- Address: ${v2Memo.office_address || '[ADDRESS]'}\\n\\nUpdated from onboarding call.`,\n  key_variables: {\n    practice_name: v2Memo.company_name,\n    business_hours: v2Memo.business_hours,\n    office_address: v2Memo.office_address\n  },\n  version: 'v2'\n};\n\nreturn {\n  agent_spec: agentSpec,\n  v2_memo: v2Memo,\n  changelog: $input.first().json.changelog\n};"
+      },
+      "id": "generate-v2-node",
+      "name": "Generate Agent Spec v2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1050,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate changelog markdown\nconst changelog = $input.first().json.changelog;\nconst timestamp = new Date().toISOString();\n\nlet md = '# What Changed (v1 → v2)\\n\\n';\nmd += `Generated: ${timestamp}\\n\\n`;\n\nif (changelog.length === 0) {\n  md += 'No changes found.\\n';\n} else {\n  md += `**${changelog.length} changes**\\n\\n`;\n  changelog.forEach((entry, i) => {\n    md += `### ${i + 1}. ${entry.field}\\n\\n`;\n    md += `**Before:** \\`${entry.old_value}\\`\\n\\n`;\n    md += `**After:** \\`${entry.new_value}\\`\\n\\n`;\n    md += `*${entry.reason}*\\n\\n`;\n  });\n}\n\nreturn { changelog_md: md, ...$input.first().json };"
+      },
+      "id": "create-changelog-node",
+      "name": "Create Changelog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1250,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=outputs/accounts/{{ $json.v2_memo.account_id }}/v2/memo.json",
+        "data": "={{ JSON.stringify($json.v2_memo, null, 2) }}",
+        "options": {}
+      },
+      "id": "save-v2-memo-node",
+      "name": "Save v2 Memo",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1450,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=outputs/accounts/{{ $json.v2_memo.account_id }}/v2/agent_spec.json",
+        "data": "={{ JSON.stringify($json.agent_spec, null, 2) }}",
+        "options": {}
+      },
+      "id": "save-v2-spec-node",
+      "name": "Save v2 Agent Spec",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1450,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=outputs/accounts/{{ $json.v2_memo.account_id }}/v2/changelog.md",
+        "data": "={{ $json.changelog_md }}",
+        "options": {}
+      },
+      "id": "save-changelog-node",
+      "name": "Save Changelog",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1450,
+        650
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "clara",
+      "id": "tag-clara",
+      "createdAt": "2026-03-06T09:00:00.000Z",
+      "updatedAt": "2026-03-06T09:00:00.000Z"
+    },
+    {
+      "name": "automation",
+      "id": "tag-automation",
+      "createdAt": "2026-03-06T09:00:00.000Z",
+      "updatedAt": "2026-03-06T09:00:00.000Z"
+    }
+  ],
+  "connections": {
+    "When clicking 'Test Workflow'": {
+      "main": [
+        [
+          {
+            "node": "Read Demo Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Demo Transcript": {
+      "main": [
+        [
+          {
+            "node": "Normalize Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Transcript": {
+      "main": [
+        [
+          {
+            "node": "Extract Account Memo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Account Memo": {
+      "main": [
+        [
+          {
+            "node": "Generate Agent Spec v1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Agent Spec v1": {
+      "main": [
+        [
+          {
+            "node": "Save v1 Memo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save v1 Agent Spec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save v1 Agent Spec": {
+      "main": [
+        [
+          {
+            "node": "Read Onboarding Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Onboarding Transcript": {
+      "main": [
+        [
+          {
+            "node": "Normalize Onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Onboarding": {
+      "main": [
+        [
+          {
+            "node": "Update Memo v2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Memo v2": {
+      "main": [
+        [
+          {
+            "node": "Generate Agent Spec v2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Agent Spec v2": {
+      "main": [
+        [
+          {
+            "node": "Create Changelog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Changelog": {
+      "main": [
+        [
+          {
+            "node": "Save v2 Memo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save v2 Agent Spec",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save Changelog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

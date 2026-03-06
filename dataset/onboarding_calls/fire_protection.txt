@@ -1,0 +1,7 @@
+Company: ABC Fire Protection
+
+Business hours are Monday to Friday 8am to 6pm.
+
+Emergency calls should be transferred to the on-call technician.
+
+If transfer fails after 60 seconds dispatch should be notified.

@@ -1,0 +1,20 @@
+Company: Ben's Electric
+
+Business hours:
+Monday to Friday 8:00 AM to 6:00 PM.
+
+Emergency definition:
+Power outages, electrical hazards, or urgent electrical failures.
+
+Emergency routing:
+Transfer emergency calls to the on-call electrician.
+
+After-hours rules:
+If emergency, transfer immediately to on-call electrician.
+If non-emergency, collect caller details and schedule call back during business hours.
+
+Call transfer timeout:
+60 seconds.
+
+Office address:
+Dallas, Texas.

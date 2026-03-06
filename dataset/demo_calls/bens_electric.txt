@@ -1,0 +1,20 @@
+Company: Ben's Electric
+Owner: Ben Penoyer
+
+Ben Penoyer has 30 years of experience as an electrician and has been running his own electrical business for 8 years.
+
+Business operations include residential electrical work, commercial projects, and service calls.
+
+The company currently operates three vans and works with two subcontractors.
+
+Ben currently manages most administrative work himself and previously used a virtual assistant.
+
+Call management:
+Ben receives frequent calls during business hours and occasional emergency calls after hours. He personally handles emergency calls.
+
+The business uses Jobber CRM.
+
+Needs:
+Ben wants an AI virtual receptionist to answer calls 24/7, filter relevant jobs, and schedule appointments.
+
+The system should handle multiple calls simultaneously and send call transcripts, recordings, and follow-up notifications.
